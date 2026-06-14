@@ -1,0 +1,13 @@
+bin/
+obj/
+
+.vs/
+*.user
+*.suo
+
+appsettings.Development.json
+
+node_modules/
+frontend/node_modules/
+
+.env

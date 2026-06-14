@@ -9,6 +9,7 @@ namespace PlacementAPI.Models
         public string RazorpayOrderId { get; set; } = "";
         public string? RazorpayPaymentId { get; set; }
         public string? RazorpaySignature { get; set; }
+        public string? Receipt { get; set; }
         public long AmountPaisa { get; set; } = 1900;
         public DateTime SubscriptionStartDate { get; set; }
         public DateTime? SubscriptionEndDate { get; set; }

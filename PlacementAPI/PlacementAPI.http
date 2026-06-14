@@ -1,6 +1,82 @@
-@PlacementAPI_HostAddress = http://localhost:5226
+﻿@host = http://localhost:5226
+@authToken =
 
-GET {{PlacementAPI_HostAddress}}/weatherforecast/
+### Health check
+GET {{host}}/health
 Accept: application/json
 
 ###
+### Register user
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "seeduser@example.com",
+  "password": "Password123!",
+  "name": "Seed User"
+}
+
+###
+### Login user
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "seeduser@example.com",
+  "password": "Password123!"
+}
+
+###
+### Create sample interview experience
+# Use the token returned by /auth/login in Authorization header
+POST {{host}}/interview-experiences
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "company": "Acme Corp",
+  "role": "SDE",
+  "difficulty": "Medium",
+  "description": "Good experience with two coding rounds and one HR round.",
+  "salary": 450000,
+  "isPremium": false
+}
+
+###
+### Create sample resource
+POST {{host}}/resources
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Placement Preparation Guide",
+  "description": "A set of curated resources for interview prep.",
+  "type": "Article",
+  "url": "https://example.com/placement-guide",
+  "category": "Resume",
+  "isPremium": false
+}
+
+###
+### Create sample guideline
+POST {{host}}/guidelines
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Resume Tips",
+  "content": "Use clear formatting, mention projects, and tailor to the role.",
+  "category": "Resume",
+  "isPremium": false
+}
+
+###
+### Create sample forum question
+POST {{host}}/forum/questions
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "How to prepare for system design?",
+  "description": "What topics should I cover for entry-level system design interviews?"
+}

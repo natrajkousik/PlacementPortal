@@ -55,5 +55,13 @@ namespace PlacementAPI.Services
             var expected = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
             return string.Equals(expected, signature, StringComparison.OrdinalIgnoreCase);
         }
+
+        public bool VerifyWebhookSignature(string payload, string signature)
+        {
+            using var hmac = new HMACSHA256(Encoding.ASCII.GetBytes(_secret));
+            var hash = hmac.ComputeHash(Encoding.ASCII.GetBytes(payload));
+            var expected = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            return string.Equals(expected, signature, StringComparison.OrdinalIgnoreCase);
+        }
     }
 }
